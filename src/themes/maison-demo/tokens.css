@@ -12,13 +12,19 @@
  * marque et les grands titres en version étendue, le texte courant en chasse
  * normale. Le contraste naît de la largeur et de la taille, pas d'un second
  * caractère.
+ *
+ * Les deux fichiers sont réduits à ce que le thème dessine, pour tenir le
+ * budget des polices (150 Kio, scripts/check-deploy.mjs) : graisses 400 à
+ * 700, chasse 100 à 125 %, caractères latins et typographie française. Si
+ * le thème change de graisse ou de chasse, repartir des fichiers d'origine
+ * (Google Fonts, Archivo, axes wght et wdth) et réduire de nouveau.
  */
 @font-face {
   font-family: 'Archivo';
   src: url('/fonts/archivo-latin-wdth-normal.woff2') format('woff2-variations'),
     url('/fonts/archivo-latin-wdth-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
   font-style: normal;
   font-display: swap;
 }
@@ -26,8 +32,8 @@
   font-family: 'Archivo';
   src: url('/fonts/archivo-latin-wdth-italic.woff2') format('woff2-variations'),
     url('/fonts/archivo-latin-wdth-italic.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
   font-style: italic;
   font-display: swap;
 }
