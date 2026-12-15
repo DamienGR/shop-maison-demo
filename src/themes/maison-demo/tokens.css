@@ -544,10 +544,6 @@ body {
 .markdown-content.md-page h3 {
   line-height: 1.2;
 }
-.md-page p > img:only-child {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
 .md-page {
   font-size: 1rem;
 }
