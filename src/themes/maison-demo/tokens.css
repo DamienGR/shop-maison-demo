@@ -12,13 +12,19 @@
  * marque et les grands titres en version étendue, le texte courant en chasse
  * normale. Le contraste naît de la largeur et de la taille, pas d'un second
  * caractère.
+ *
+ * Les deux fichiers sont réduits à ce que le thème dessine, pour tenir le
+ * budget des polices (150 Kio, scripts/check-deploy.mjs) : graisses 400 à
+ * 700, chasse 100 à 125 %, caractères latins et typographie française. Si
+ * le thème change de graisse ou de chasse, repartir des fichiers d'origine
+ * (Google Fonts, Archivo, axes wght et wdth) et réduire de nouveau.
  */
 @font-face {
   font-family: 'Archivo';
   src: url('/fonts/archivo-latin-wdth-normal.woff2') format('woff2-variations'),
     url('/fonts/archivo-latin-wdth-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
   font-style: normal;
   font-display: swap;
 }
@@ -26,8 +32,8 @@
   font-family: 'Archivo';
   src: url('/fonts/archivo-latin-wdth-italic.woff2') format('woff2-variations'),
     url('/fonts/archivo-latin-wdth-italic.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
   font-style: italic;
   font-display: swap;
 }
@@ -189,9 +195,9 @@ body {
 
 /* ── Galerie produit ─────────────────────────────────────────────────────
    Les photographies sont en pied, au format 2:3. Le cadre carré du cœur
-   couperait la tête ou les chaussures : on le remplace. Sur grand écran, les
-   vues s'affichent côte à côte et les vignettes de navigation deviennent
-   inutiles. */
+   couperait la tête ou les chaussures : on le remplace. Le reste est la
+   galerie du socle, à toutes les largeurs : une photo à la fois, qui suit la
+   variante choisie (tickets #185 et #235). */
 [data-product-hero] [data-hero-track] {
   border-radius: 0;
   background: var(--color-surface);
@@ -210,19 +216,38 @@ body {
   width: 3.5rem;
   height: 5.25rem;
 }
+/* Sur grand écran, la photo en pied tiendrait à peine en deux écrans : elle
+   prend la hauteur de l'écran, centrée dans sa colonne, et les vignettes se
+   rangent en colonne à sa gauche. Une photo seule n'a ni piste ni vignettes. */
 @media (min-width: 1024px) {
-  [data-product-hero] [data-hero-track] {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.375rem;
-    overflow: visible;
-    background: transparent;
+  [data-product-hero] {
+    --md-hero-width: max(18rem, calc((100svh - 15rem) * 2 / 3));
   }
-  [data-product-hero] [data-hero-track] img {
-    background: var(--color-surface);
+  [data-product-hero]:has(> [data-hero-track]) {
+    display: grid;
+    grid-template-columns: minmax(0, var(--md-hero-width));
+    justify-content: center;
+    align-items: start;
+    column-gap: 0.75rem;
+  }
+  [data-product-hero]:has(> div:last-child:not([data-hero-track])) {
+    grid-template-columns: 3.5rem minmax(0, var(--md-hero-width));
+  }
+  [data-product-hero] > [data-hero-track] {
+    grid-row: 1;
+    grid-column: -2;
   }
   [data-product-hero] > div:last-child:not([data-hero-track]) {
-    display: none;
+    grid-row: 1;
+    grid-column: 1;
+    flex-direction: column;
+    max-height: calc(var(--md-hero-width) * 3 / 2);
+    margin-top: 0;
+    overflow: hidden auto;
+  }
+  [data-product-hero]:not(:has(> [data-hero-track])) {
+    justify-self: center;
+    width: min(100%, var(--md-hero-width));
   }
 }
 
@@ -537,10 +562,6 @@ body {
 .markdown-content.md-page h2,
 .markdown-content.md-page h3 {
   line-height: 1.2;
-}
-.md-page p > img:only-child {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
 }
 .md-page {
   font-size: 1rem;

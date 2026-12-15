@@ -3,6 +3,8 @@ import type { ProductDetailModel, ProductPurchaseModel } from '../../features/st
 import ProductCard from './ProductCard.astro';
 import ProductGallery from '../../features/storefront/controls/ProductGallery.astro';
 import ProductPurchaseForm from '../../features/storefront/controls/ProductPurchaseForm.astro';
+import UnitPriceLine from '../../features/storefront/controls/UnitPriceLine.astro';
+import SalePrice from '../../features/storefront/controls/SalePrice.astro';
 import { t } from '../../features/i18n';
 
 /**
@@ -64,6 +66,8 @@ const wearable = purchase.variants.length > 0 && /taille/i.test(purchase.variant
         {model.priceVaries && <span class="text-[0.9375rem] text-muted">{t('product.priceFrom')}</span>}
         {model.formattedPrice}
       </p>
+      <SalePrice price={model} variants={purchase.variants} class="mt-1 text-[0.875rem]" />
+      <UnitPriceLine model={model} purchase={purchase} class="mt-1 text-[0.8125rem] text-muted" />
       <p class="mt-1 text-[0.8125rem] text-muted">TVA incluse, livraison calculée à l’étape suivante.</p>
 
       {
